@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aria | Aura Skincare Support</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">AURA SKINCARE</p><h1>Aria <span>Voice Support</span></h1></div>
+      <span class="status-pill" id="connectionStatus">Connecting…</span>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">CUSTOMER SUPPORT</p><h2>How can I help you today?</h2>
+        <p>Speak with Aria about Aura Skincare orders, cancellations and policies.</p></div>
+      <div class="orb" aria-hidden="true">A</div>
+    </section>
+
+    <section class="workspace">
+      <article class="panel call-panel">
+        <div class="panel-heading"><div><p class="eyebrow">VOICE SESSION</p><h3>Talk to Aria</h3></div>
+          <span id="callStatus" class="call-state">Not in a call</span></div>
+        <div class="voice-area"><div class="mic-circle" id="micVisual">♫</div>
+          <p id="voiceHint">Press Start Call and allow microphone access.</p></div>
+        <div class="call-actions"><button id="startCall" class="primary-button">Start Call</button>
+          <button id="endCall" class="secondary-button" disabled>End Call</button></div>
+        <div class="language-row"><label for="speechLanguage">Speech language</label>
+          <select id="speechLanguage">
+            <option value="auto">Auto detect</option>
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="hinglish">Hinglish</option>
+          </select></div>
+        <p class="notice">Requires a supported browser, internet connection and microphone permission. Browser speech recognition may not support every language equally.</p>
+      </article>
+
+      <aside class="panel">
+        <p class="eyebrow">DEMO DATA</p><h3>Sample orders</h3>
+        <p class="muted">Reference orders from the assessment brief.</p>
+        <div id="ordersList" class="orders-list">Loading sample orders…</div>
+        <button id="resetDemo" class="text-button">Reset demo data</button>
+      </aside>
+    </section>
+
+    <section class="panel settings-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">VOICE CONTROL PANEL</p><h3>Customize Aria</h3></div>
+        <button id="resetSettings" class="text-button">Reset settings</button>
+      </div>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label for="speechSpeed">Speaking speed <strong id="speedValue">1.0x</strong></label>
+          <input id="speechSpeed" type="range" min="0.7" max="1.3" step="0.1" value="1">
+          <div class="range-labels"><span>0.7x</span><span>1.3x</span></div>
+        </div>
+        <div class="setting-item">
+          <label for="voiceSelect">Voice</label>
+          <div class="inline-control">
+            <select id="voiceSelect"><option value="">Default browser voice</option></select>
+            <button id="previewVoice" class="small-button" type="button">Preview</button>
+          </div>
+          <small id="voiceNote" class="field-note">Available voices depend on your browser and operating system.</small>
+        </div>
+        <div class="setting-item">
+          <label for="toneSelect">Conversation tone</label>
+          <select id="toneSelect">
+            <option value="friendly">Friendly</option>
+            <option value="formal">Formal</option>
+            <option value="empathetic">Empathetic</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="replyLength">Reply length</label>
+          <select id="replyLength">
+            <option value="short">Short</option>
+            <option value="detailed">Detailed</option>
+          </select>
+        </div>
+        <div class="setting-item full-width">
+          <label for="customInstructions">Custom manager instructions</label>
+          <textarea id="customInstructions" maxlength="500" rows="3" placeholder="Example: Offer the manager-approved 10% discount on orders above ₹1,000."></textarea>
+          <small class="field-note">Maximum 500 characters. These instructions cannot override verification, cancellation rules or brand policies.</small>
+        </div>
+      </div>
+      <p id="settingsMessage" class="settings-message" role="status">Settings are saved automatically in this browser.</p>
+    </section>
+
+    <section class="panel transcript-panel">
+      <div class="panel-heading"><div><p class="eyebrow">LIVE CONVERSATION</p><h3>Transcript</h3></div>
+        <span class="muted" id="responseTime">Ready</span></div>
+      <div id="transcript" class="transcript-empty">Start a call to see the conversation transcript.</div>
+    </section>
+    <footer>Aria · Aura Skincare customer support demo</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
